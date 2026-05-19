@@ -1,0 +1,50 @@
+<style>
+    body { font-family: Arial, sans-serif; text-align: center;
+    background-color: #1B3A6B; color: white; padding: 30px; }
+    .card { background-color: white; color: #111827; border-radius: 16px;
+    padding: 20px; max-width: 400px; margin: 0 auto; }
+    .tabuleiro { display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 8px; margin: 20px 0; }
+    .celula { width: 100%; aspect-ratio: 1; font-size: 36px;
+    font-weight: 900; border: none; border-radius: 12px; cursor: pointer; }
+    .celula-vazia { background-color: #F1F5F9; color: #94A3BB; }
+    .celula-vazia:hover { background-color: #E2E8F0; }
+    .celula-x { background-color: #D9EAE3; color: #1B3A6B; cursor: default; }
+    .celula-o { background-color: #D9EAE3; color: #15503D; cursor: default; }
+    .btn { padding: 10px 20px; border: none; border-radius: 10px;
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    text-decoration: none; margin: 10px; display: inline-block; }
+    .btn-azul { background-color: #1B3A6B; color: white; }
+    .btn-cinza { background-color: #F1F5F9; color: #374151; }
+</style>
+
+<div class="card">
+    <div class="tabuleiro">  
+        {% for i in range(9) %}
+            {% set valor = tabuleiro[i] %}
+            {% if valor == "X" %}
+                <button class="celula celula-x" disabled>X</button>
+            {% elif valor == "O" %}
+                <button class="celula celula-o" disabled>O</button>
+            {% else %}
+                <a href="/jogar/{{ i }}">
+                    <button class="celula celula-vazia">{{ valor }}</button>
+                </a>
+            {% endif %}
+        {% endfor %}
+    </div>
+</div>
+
+{% if vencedor %}
+    <h2>🏆 {{ jogador_x if vencedor == "X" else jogador_o }} venceu!</h2>
+    <a href="/reiniciar" class="btn btn-azul">Jogar de novo</a>
+    <a href="/novo_jogo" class="btn btn-cinza">Menu inicial</a>
+
+{% elif empate %}
+    <h2>😅 Empate!</h2>
+    <a href="/reiniciar" class="btn btn-azul">Jogar de novo</a>
+    <a href="/novo_jogo" class="btn btn-cinza">Menu inicial</a>
+
+{% else %}
+    <p>Vez de: <strong>{{ jogador_x if turno == "X" else jogador_o }}</strong></p>
+{% endif %}
